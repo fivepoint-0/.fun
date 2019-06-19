@@ -43,10 +43,8 @@ describe("numbersToRanges", function () {
             ]);
         });
     });
-});
 
-// Short List
-describe("numbersToRanges", function () {
+    // Short List
     describe('[1, 5]', function () {
         it("Short List | should return [[1, 1], [5, 5]]", function () {
             assert.deepEqual(numbersToRanges([1, 5]), [
@@ -55,10 +53,8 @@ describe("numbersToRanges", function () {
             ]);
         });
     })
-});
 
-// failed example
-describe("numbersToRanges", function () {
+    // failed example
     describe('[1, 2, 3, 5]', function () {
         it("Last item singled out | should return [[1, 3], [5, 5]]", function () {
             assert.deepEqual(numbersToRanges([1, 2, 3, 5]), [
@@ -67,4 +63,5 @@ describe("numbersToRanges", function () {
             ]);
         });
     })
+
 });
