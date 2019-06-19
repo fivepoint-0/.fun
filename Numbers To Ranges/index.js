@@ -1,14 +1,36 @@
-var numbersToRanges = require('./numbersToRanges').numbersToRanges
+function numbersToRanges(numbers) {
+    if (numbers.length == 2) {
+        if (numbers[1] == numbers[0] + 1) {
+            return [numbers]
+        } else {
+            return [
+                [numbers[0], numbers[0]],
+                [numbers[1], numbers[1]]
+            ]
+        }
+    }
+    let range = [numbers[0], numbers[0]];
+    let ranges = [];
 
-console.log(numbersToRanges([
-    9785550004,
-    9785550000,
-    9785550001,
-    9785550003,
-    9785550006,
-    9785550005,
-    9785550002,
-    5082990101,
-    5082990103,
-    5082990102
-]))
+    for (let i = 1; i < numbers.length; i++) {
+        if (numbers[i] == 1 + numbers[i - 1]) {
+            range[1] = numbers[i];
+            continue;
+        }
+        ranges.push(range);
+        if (i == numbers.length - 1 && range[0] != range[1]) {
+            ranges.push([numbers[i], numbers[i]])
+            return ranges
+        } else {
+            ranges.push(range)
+        }
+        range = [numbers[i + 1], numbers[i + 1]];
+    }
+
+    ranges.push(range);
+    return ranges;
+}
+
+console.log(
+    numbersToRanges([1, 2, 3, 4, 5])
+)
