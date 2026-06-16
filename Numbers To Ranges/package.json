@@ -7,7 +7,7 @@
     "test": "tests"
   },
   "dependencies": {
-    "jest": "^24.8.0"
+    "jest": "^30.4.2"
   },
   "devDependencies": {
     "mocha": "^6.1.4"
